@@ -1,0 +1,23 @@
+/* Additional styles for listings page */
+.listing-card .card-img-top {
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.listing-link { text-decoration: none; color: inherit; }
+
+.listing-card { border: none; }
+
+@media (max-width: 576px) {
+  .listing-card .card-img-top { height: 180px; }
+}
+
+/* Flash alerts */
+.flash {
+  padding: 12px; 
+  margin: 16px 0; 
+  border-radius: 6px;
+}
+.flash.success { background: #d1e7dd; color: #0f5132; }
+.flash.error { background: #f8d7da; color: #842029; }

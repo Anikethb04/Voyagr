@@ -11,13 +11,19 @@ module.exports.signup = async (req, res, next) => {
         let { username, email, password } = req.body;
         const newUser = new User({ email, username });
         const registeredUser = await User.register(newUser, password);
-        req.login( registeredUser, (err) => {
-        if (err) {
-        return next(err);
-        } 
-         req.flash("success", "Welcome to Voyagr!");
-         res.redirect("/listings");
-     });
+        req.login(registeredUser, (err) => {
+            if (err) {
+                return next(err);
+            }
+            req.flash("success", "Welcome to Voyagr!");
+            // Save session before redirecting to ensure flash message persists
+            req.session.save((err) => {
+                if (err) {
+                    console.error('Session save error:', err);
+                }
+                res.redirect("/listings");
+            });
+        });
     } catch (e) {
         req.flash("error", e.message);
         res.redirect("/signup");
@@ -31,9 +37,15 @@ module.exports.renderLoginForm = (req, res) => {
 
 // Passport Authentication Login 
 module.exports.login = async (req, res) => {
-    req.flash("success","Welcome back  to Voyagr!");
+    req.flash("success","Welcome back to Voyagr!");
     let redirectUrl = res.locals.redirectUrl || "/listings";
-    res.redirect(redirectUrl);
+    // Save session before redirecting to ensure flash message persists
+    req.session.save((err) => {
+        if (err) {
+            console.error('Session save error:', err);
+        }
+        res.redirect(redirectUrl);
+    });
 };
 
 // Logout 

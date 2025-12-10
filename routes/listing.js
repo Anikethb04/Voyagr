@@ -4,13 +4,14 @@ const wrapAsync = require("../utils/wrapAsync.js");
 const Listing = require("../models/listing.js");
 const { isLoggedIn, isOwner, validateListing } = require("../middleware.js");
 const listingsController = require("../controllers/listings.js");
+const listingController = require("../controllers/listingController.js");
 const multer = require("multer");
 const { storage } = require("../cloudConfig.js");
 const upload = multer({ storage });
 
 // ------------------- All Listings Route -------------------
 router.route("/")
-  .get(wrapAsync(listingsController.index))  // Show all listings
+  .get(wrapAsync(listingController.index))  // Show all listings (use new controller for index)
   .post(
     isLoggedIn,
     upload.single('listing[image]'),  // ✅ multer middleware to handle image upload 
